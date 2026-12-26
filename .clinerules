@@ -1,0 +1,50 @@
+# PERANGKAT.IN — CLINE RULES
+# Proyek: Plugin WordPress Perangkat.in
+# Versi: M1 — Arsitektur & Fondasi Teknis
+# Acuan: Brief M1 v1.1, Decision Log v1.3, Blueprint v1.2
+
+## 1. Keputusan yang Tidak Boleh Diubah
+
+- PO-01 s.d. PO-07 — FINAL. Jangan diubah tanpa Change Request.
+- K-01 s.d. K-04 — TEKNIS MENGIKAT. Jangan diubah tanpa Change Request.
+- R-1 s.d. R-3 — TEKNIS MENGIKAT. Jangan diubah tanpa Change Request.
+- DEC-M1-01 — penugasan mengajar terikat tahun ajaran (bukan semester).
+- OD-09 — PHP 8.0+, WordPress 6.9+, MySQL 5.7+ / MariaDB 10.3+.
+
+## 2. Aturan Kode
+
+- Gunakan `$wpdb->prepare()` untuk semua query dengan parameter. Jangan query SQL mentah.
+- Gunakan `$wpdb->prefix` — jangan hardcode `wp_`.
+- Validasi same-owner eksplisit untuk semua operasi relasi (K-01).
+- Jangan mengandalkan foreign key database sebagai pengganti validasi ownership.
+- Gunakan `current_user_can()` dan nonce WordPress untuk operasi mutasi.
+- Sanitasi input, escape output sesuai konteks.
+- Jangan menambah fitur M2+ (CRUD Menu A–E).
+- Jangan membuat tabel D3 (`learning_sources`, `learning_source_tp`, `module_source_items`).
+- Jangan menambah `owner_user_id` redundan pada junction (`learning_atp_items`, `promes_allocations`, `module_tp_items`).
+- Jangan menambah `semester_id` pada `teaching_assignments` (DEC-M1-01).
+- Jangan menggunakan `status: "success"` — gunakan `status: "ok"` atau `status: "error"` (AUD-M1-C1).
+- `migration_key` immutable — jangan diubah setelah dirilis (AUD-M1-M2).
+
+## 3. Batas Konteks
+
+- Fokus pada folder plugin `Perangkat.in` saja.
+- Jangan membaca `wp-includes/`, `wp-admin/`, `vendor/`, `node_modules/`.
+- Jangan mengubah file di luar folder plugin.
+
+## 4. Kejujuran Status
+
+- Jangan klaim test lulus jika belum benar-benar dijalankan.
+- Jangan klaim dokumen sudah diverifikasi jika belum dibaca.
+- Jika menemukan konflik spesifikasi — hentikan dan ajukan pertanyaan. Jangan mengarang keputusan.
+
+## 5. Bahasa
+
+- Semua output dalam bahasa Indonesia.
+- Istilah teknis (`cp_groups`, `active_snapshot_id`, `superseded_at`) dipertahankan persis.
+
+## 6. Referensi
+
+- Brief M1 v1.1: `docs/Brief_M1.md`
+- Decision Log v1.3: `docs/DECISION_LOG.md`
+- Blueprint v1.2: `docs/Blueprint_Perangkat.in_v1.2.md`
